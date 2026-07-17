@@ -1,15 +1,11 @@
 namespace Task2;
 
-// ============================================================
-//   HOUSEHOLD SHOPPING REGISTER (rudimentary version)
-//   Data kept in memory using lists and a dictionary.
-//   No external classes: everything is handled with methods.
-// ============================================================
+
+//   HOUSEHOLD SHOPPING REGISTER
+
 public class Program
 {
-    // --- Product data: individual (parallel) lists ---
-    // Position 0 of every list belongs to the same product,
-    // position 1 to the next one, and so on.
+   
     private static List<string> names = new List<string>();
     private static List<string> categories = new List<string>();
     private static List<int> quantities = new List<int>();
@@ -26,8 +22,7 @@ public class Program
         bool keepRunning = true;
         while (keepRunning)
         {
-            // General safety net: if any unexpected error happens inside an
-            // operation, the program shows a message and keeps running.
+           
             try
             {
                 ShowMenu();
@@ -77,9 +72,8 @@ public class Program
         }
     }
 
-    // ------------------------------------------------------------
     //   MENU
-    // ------------------------------------------------------------
+
     private static void ShowMenu()
     {
         Console.WriteLine();
@@ -97,9 +91,8 @@ public class Program
         Console.Write("Select an option (1-7): ");
     }
 
-    // ------------------------------------------------------------
     //   ADD
-    // ------------------------------------------------------------
+   
     private static void AddProduct()
     {
         Console.WriteLine("\n--- Add product ---");
@@ -109,7 +102,6 @@ public class Program
         double price = ReadDouble("Unit price: ", 0);
         string category = SelectCategory();
 
-        // A value is added at the SAME position in every list.
         names.Add(name);
         quantities.Add(quantity);
         prices.Add(price);
@@ -120,9 +112,7 @@ public class Program
         Pause();
     }
 
-    // ------------------------------------------------------------
     //   LIST
-    // ------------------------------------------------------------
     private static void ListProducts()
     {
         Console.WriteLine("\n=== Product list ===");
@@ -142,7 +132,6 @@ public class Program
         Console.WriteLine("Grand total: " + total);
     }
 
-    // Shows a single product using its index in the lists.
     private static void ShowProduct(int i)
     {
         string status;
@@ -164,9 +153,7 @@ public class Program
                           " | Category: " + categories[i]);
     }
 
-    // ------------------------------------------------------------
-    //   SEARCH (by several criteria)
-    // ------------------------------------------------------------
+    //   SEARCH 
     private static void SearchProduct()
     {
         if (names.Count == 0)
@@ -250,9 +237,7 @@ public class Program
         Pause();
     }
 
-    // ------------------------------------------------------------
     //   EDIT
-    // ------------------------------------------------------------
     private static void EditProduct()
     {
         Console.WriteLine();
@@ -271,7 +256,7 @@ public class Program
             return;
         }
 
-        int i = number - 1; // the real index inside the lists
+        int i = number - 1;
 
         Console.WriteLine("\nLeave a field empty and press ENTER to keep the current value.");
         names[i] = ReadTextOrKeep("Name [" + names[i] + "]: ", names[i]);
@@ -297,9 +282,7 @@ public class Program
         Pause();
     }
 
-    // ------------------------------------------------------------
     //   DELETE
-    // ------------------------------------------------------------
     private static void DeleteProduct()
     {
         Console.WriteLine();
@@ -321,7 +304,6 @@ public class Program
         int i = number - 1;
         string name = names[i];
 
-        // The SAME position is removed from every list so they stay aligned.
         names.RemoveAt(i);
         quantities.RemoveAt(i);
         prices.RemoveAt(i);
@@ -332,9 +314,7 @@ public class Program
         Pause();
     }
 
-    // ------------------------------------------------------------
-    //   CATEGORIES (Dictionary) - management submenu
-    // ------------------------------------------------------------
+    //   CATEGORIES 
     private static void ManageCategories()
     {
         bool back = false;
@@ -402,7 +382,6 @@ public class Program
         Console.WriteLine("\n--- Add category ---");
         string name = ReadRequiredText("Category name: ");
 
-        // A dictionary cannot have two keys with the same name.
         if (categoryCatalog.ContainsKey(name))
         {
             Console.WriteLine("\n[Error] A category named '" + name + "' already exists.");
@@ -445,7 +424,6 @@ public class Program
         string newName = ReadTextOrKeep("Name [" + oldName + "]: ", oldName);
         string newDescription = ReadTextOrKeep("Description [" + oldDescription + "]: ", oldDescription);
 
-        // If the name changed, make sure the new name is not already used.
         if (newName != oldName && categoryCatalog.ContainsKey(newName))
         {
             Console.WriteLine("\n[Error] A category named '" + newName + "' already exists. No changes were made.");
@@ -453,11 +431,9 @@ public class Program
             return;
         }
 
-        // Replace the entry in the dictionary (remove old key, add new one).
         categoryCatalog.Remove(oldName);
         categoryCatalog.Add(newName, newDescription);
 
-        // Update every product that used the old category name.
         if (newName != oldName)
         {
             for (int i = 0; i < categories.Count; i++)
@@ -495,7 +471,6 @@ public class Program
         string name = keys[number - 1];
         categoryCatalog.Remove(name);
 
-        // Any product that used this category is set to "No category".
         for (int i = 0; i < categories.Count; i++)
         {
             if (categories[i] == name)
@@ -508,7 +483,6 @@ public class Program
         Pause();
     }
 
-    // Returns the category names as a numbered list (same order shown on screen).
     private static List<string> GetCategoryKeys()
     {
         List<string> keys = new List<string>();
@@ -519,7 +493,6 @@ public class Program
         return keys;
     }
 
-    // Lets the user pick a category from the dictionary or use "No category".
     private static string SelectCategory()
     {
         if (categoryCatalog.Count == 0)
@@ -542,9 +515,7 @@ public class Program
         return keys[index - 1];
     }
 
-    // ------------------------------------------------------------
-    //   SAMPLE DATA
-    // ------------------------------------------------------------
+    //   DATA DE EJEMPLO QUE USARÈ
     private static void LoadSampleData()
     {
         categoryCatalog.Add("Food", "Food and drinks");
@@ -564,9 +535,7 @@ public class Program
         bought.Add(true);
     }
 
-    // ------------------------------------------------------------
-    //   HELPER METHODS (reading and validation)
-    // ------------------------------------------------------------
+
     private static string ReadText()
     {
         string input = Console.ReadLine();
